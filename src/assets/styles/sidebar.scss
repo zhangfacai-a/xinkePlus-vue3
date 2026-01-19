@@ -1,0 +1,324 @@
+@use './variables.module.scss' as vars;
+
+// 图标+标题同flex（包裹在 .sidebar-menu-flex 里）
+.sidebar-menu-flex {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.menu-title {
+  padding-left: 4px;
+  background: none !important;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-block;
+  transition: color .18s, font-weight .18s, background .18s;
+  cursor: default;
+}
+
+#app {
+  .main-container {
+    min-height: 100%;
+    transition: margin-left .28s;
+    margin-left: vars.$base-sidebar-width;
+    position: relative;
+  }
+
+  .sidebarHide {
+    margin-left: 0 !important;
+  }
+
+  .sidebar-container {
+    transition: width 0.28s;
+    width: vars.$base-sidebar-width !important;
+    height: 100%;
+    position: fixed;
+    font-size: 0px;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1001;
+    overflow: hidden;
+    box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.1);
+    background: var(--sidebar-bg);
+
+    .horizontal-collapse-transition {
+      transition: 0s width ease-in-out, 0s padding-left ease-in-out, 0s padding-right ease-in-out;
+    }
+
+    .scrollbar-wrapper {
+      overflow-x: hidden !important;
+      background: var(--sidebar-bg);
+    }
+
+    .el-menu {
+      border: none;
+      height: 100%;
+      width: 100% !important;
+      background: var(--sidebar-bg) !important;
+      color: var(--sidebar-text);
+
+      // 一级菜单项/二级菜单标题
+      .el-menu-item,
+      .el-sub-menu__title {
+        position: relative;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        background: none !important;
+        color: var(--sidebar-text);
+        z-index: 1;
+        transition: color .18s, font-weight .18s;
+
+        // 全块高亮
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 0;
+          bottom: 0;
+          background: transparent;
+          z-index: -1;
+          transition: background .18s;
+        }
+
+        // hover（未选中项）
+        &:not(.is-active):hover::before {
+          background: var(--menu-hover, #e5f7ed);
+        }
+
+        // 激活项
+        &.is-active::before {
+          background: #95d475 !important;
+        }
+
+        &.is-active:hover::before {
+          background: #95d475 !important;
+        }
+
+        &:hover,
+        &.is-active {
+          background: none !important;
+        }
+
+        &.is-active {
+          color: #198754 !important;
+          font-weight: bold;
+        }
+      }
+
+      // 嵌套子菜单
+      .el-sub-menu .el-menu-item,
+      .nest-menu .el-sub-menu__title {
+        position: relative;
+        min-width: vars.$base-sidebar-width !important;
+        color: var(--sidebar-text);
+        background: none !important;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 0;
+          bottom: 0;
+          background: transparent;
+          z-index: -1;
+          transition: background .18s;
+        }
+
+        &:not(.is-active):hover::before {
+          background: var(--menu-hover, #e5f7ed);
+        }
+
+        &.is-active::before,
+        &.is-active:hover::before {
+          background: #95d475 !important;
+        }
+
+        &:hover,
+        &.is-active {
+          background: none !important;
+        }
+
+        &.is-active {
+          color: #198754 !important;
+          font-weight: bold;
+        }
+      }
+    }
+
+    .is-horizontal {
+      display: none;
+    }
+
+    a {
+      display: inline-block;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .svg-icon {
+      margin-right: 16px;
+    }
+
+    .el-menu-item .el-menu-tooltip__trigger {
+      display: inline-block !important;
+    }
+  }
+
+  .hideSidebar {
+    .sidebar-container {
+      width: 54px !important;
+    }
+
+    .main-container {
+      margin-left: 54px;
+    }
+
+    .sub-menu-title-noDropdown {
+      padding: 0 !important;
+      position: relative;
+
+      .el-tooltip {
+        padding: 0 !important;
+
+        .svg-icon {
+          margin-left: 20px;
+        }
+      }
+    }
+
+    .el-sub-menu {
+      overflow: hidden;
+
+      &>.el-sub-menu__title {
+        padding: 0 !important;
+
+        .svg-icon {
+          margin-left: 20px;
+        }
+      }
+    }
+
+    .el-menu--collapse {
+      .menu-title {
+        display: none !important;
+      }
+
+      .svg-icon {
+        margin-right: 0 !important;
+        display: inline-block !important;
+      }
+
+      .el-sub-menu {
+        &>.el-sub-menu__title {
+
+          &>span,
+          &>i {
+            height: 0;
+            width: 0;
+            overflow: hidden;
+            visibility: hidden;
+            display: inline-block;
+          }
+        }
+      }
+    }
+  }
+
+  .el-menu--collapse .el-menu .el-sub-menu {
+    min-width: vars.$base-sidebar-width !important;
+  }
+
+  // 移动端响应
+  .mobile {
+    .main-container {
+      margin-left: 0px;
+    }
+
+    .sidebar-container {
+      transition: transform .28s;
+      width: vars.$base-sidebar-width !important;
+    }
+
+    &.hideSidebar {
+      .sidebar-container {
+        pointer-events: none;
+        transition-duration: 0.3s;
+        transform: translate3d(-(vars.$base-sidebar-width), 0, 0);
+      }
+    }
+  }
+
+  .withoutAnimation {
+
+    .main-container,
+    .sidebar-container {
+      transition: none;
+    }
+  }
+}
+
+// 子菜单悬浮
+.el-menu--vertical {
+
+  .el-menu-item,
+  .el-sub-menu__title {
+    &:not(.is-active):hover::before {
+      background: var(--menu-hover, #e5f7ed);
+    }
+
+    &.is-active::before,
+    &.is-active:hover::before {
+      background: #95d475 !important;
+    }
+  }
+
+  >.el-menu--popup {
+    max-height: 100vh;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar-track-piece {
+      background: #d3dce6;
+    }
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #99a9bf;
+      border-radius: 20px;
+    }
+  }
+}
+
+// ★ 防止 .menu-title 单独hover出现分割色块 ★
+.el-menu-item .menu-title,
+.el-sub-menu__title .menu-title {
+  background: none !important;
+}
+
+// 激活项下无论怎么hover都不会有分割色
+.el-menu-item.is-active .menu-title,
+.el-menu-item.is-active .menu-title:hover,
+.el-sub-menu__title.is-active .menu-title,
+.el-sub-menu__title.is-active .menu-title:hover {
+  background: none !important;
+  color: #198754 !important;
+  font-weight: bold;
+}
+
+// 非激活项 hover 只变色不变底
+.el-menu-item:not(.is-active):hover .menu-title,
+.el-sub-menu__title:not(.is-active):hover .menu-title {
+  background: none !important;
+}
+
+.menu-title {
+  cursor: default;
+}

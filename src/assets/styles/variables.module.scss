@@ -1,0 +1,234 @@
+// =================== 基础色值 ===================
+$blue: #18b564; // 主色绿
+$light-blue: #52d18e; // 浅绿
+$red: #C03639;
+$pink: #E65D6E;
+$green: #18b564; // 全局主色
+$tiffany: #4AB7BD;
+$yellow: #FEC171;
+$panGreen: #67c23a; // 备用主色绿
+
+// =================== 亮色主题变量 ===================
+$menuBg: #f6faf7; // 侧边栏主背景：淡绿色灰
+$menuText: #156441; // 侧边栏文字：深绿色
+$menuActiveText: #18b564; // 侧边栏激活：主色绿
+$menuHover: #e5f7ed; // 侧边栏hover：更浅的绿灰
+$base-menu-background: #f6faf7;
+$base-menu-color: #156441;
+$base-menu-color-active: #18b564;
+$base-sub-menu-background: #f6faf7;
+$base-sub-menu-hover: #e5f7ed;
+
+$menuLightBg: #f6f8fa;
+$menuLightHover: #e8f8ee;
+$menuLightText: #303133;
+$menuLightActiveText: #18b564;
+
+// =================== 基础布局 ===================
+$base-sidebar-width: 200px;
+$sideBarWidth: 200px;
+
+// =================== 暗色菜单变量 ===================
+$base-menu-color-dark: #bfcbd9;
+$base-menu-color-active-dark: #f4f4f5;
+$base-menu-background-dark: #304156;
+$base-sub-menu-background-dark: #1f2d3d;
+$base-sub-menu-hover-dark: #001528;
+
+// =================== 组件色 ===================
+$--color-primary: #18b564;
+$--color-success: #52d18e;
+$--color-warning: #faad14;
+$--color-danger: #ee4d3d;
+$--color-info: #1890ff;
+
+// :export 保持不变，兼容原项目的 js/scss/less 变量调用
+:export {
+  menuText: $menuText;
+  menuActiveText: $menuActiveText;
+  menuBg: $menuBg;
+  menuHover: $menuHover;
+  menuLightBg: $menuLightBg;
+  menuLightHover: $menuLightHover;
+  menuLightText: $menuLightText;
+  menuLightActiveText: $menuLightActiveText;
+  sideBarWidth: $sideBarWidth;
+  blue: $blue;
+  lightBlue: $light-blue;
+  red: $red;
+  pink: $pink;
+  green: $green;
+  tiffany: $tiffany;
+  yellow: $yellow;
+  panGreen: $panGreen;
+  colorPrimary: $--color-primary;
+  colorSuccess: $--color-success;
+  colorWarning: $--color-warning;
+  colorDanger: $--color-danger;
+  colorInfo: $--color-info;
+}
+
+// =================== 亮色模式 CSS变量定义 ===================
+:root {
+  // Layout
+  --sidebar-bg: #f6faf7;
+  --sidebar-text: #156441;
+  --menu-hover: #e5f7ed;
+  --navbar-bg: #ffffff;
+  --navbar-text: #303133;
+  --el-color-primary: #18b564;
+  --el-color-primary-dark-2: #129251;
+  --el-color-primary-light-3: #52d18e;
+  --el-color-primary-light-5: #b5e9cb;
+  --el-color-primary-light-7: #e8f8ee;
+  --el-color-primary-light-8: #f6f8fa;
+  --splitpanes-default-bg: #ffffff;
+
+  // tags-view 横向标签相关（亮色）
+  --tv-bg: var(--navbar-bg, #f8f9fa);
+  --tv-border: var(--el-border-color-light, #eaeef3);
+  --tv-item-bg: #fff;
+  --tv-item-border: #e6eaf2;
+  --tv-item-color: #8c98ae;
+  --tv-item-active-bg: #fff;
+  --tv-item-active-border: #20b36b;
+  --tv-item-active-color: #20b36b;
+  --tv-item-close: #bfcbd9;
+  --tv-menu-bg: #fff;
+  --tv-menu-border: #e6eaf2;
+  --tv-menu-hover: #f1f3f6;
+}
+
+// =================== 暗色模式 CSS变量定义 ===================
+html.dark {
+  --el-bg-color: #141414;
+  --el-bg-color-overlay: #1d1e1f;
+  --el-text-color-primary: #ffffff;
+  --el-text-color-regular: #d0d0d0;
+  --el-border-color: #434343;
+  --el-border-color-light: #434343;
+
+  --sidebar-bg: #141414;
+  --sidebar-text: #ffffff;
+  --menu-hover: #2d2d2d;
+  --menu-active-text: #18b564;
+
+  --navbar-bg: #141414;
+  --navbar-text: #ffffff;
+  --navbar-hover: #141414;
+
+  --tags-bg: #141414;
+  --tags-item-bg: #1d1e1f;
+  --tags-item-border: #303030;
+  --tags-item-text: #d0d0d0;
+  --tags-item-hover: #2d2d2d;
+  --tags-close-hover: #64666a;
+
+  --splitpanes-bg: #141414;
+  --splitpanes-border: #303030;
+  --splitpanes-splitter-bg: #1d1e1f;
+  --splitpanes-splitter-hover-bg: #2d2d2d;
+
+  --blockquote-bg: #1d1e1f;
+  --blockquote-border: #303030;
+  --blockquote-text: #d0d0d0;
+
+  --cron-border: #303030;
+  --splitpanes-default-bg: #141414;
+
+  // tags-view 横向标签相关（暗色）
+  --tv-bg: var(--tags-bg, #141414);
+  --tv-border: var(--tags-item-border, #303030);
+  --tv-item-bg: var(--tags-item-bg, #1d1e1f);
+  --tv-item-border: var(--tags-item-border, #303030);
+  --tv-item-color: var(--tags-item-text, #d0d0d0);
+  --tv-item-active-bg: var(--tags-item-bg, #1d1e1f);
+  --tv-item-active-border: #20b36b;
+  --tv-item-active-color: #20b36b;
+  --tv-item-close: #64666a;
+  --tv-menu-bg: #23262a;
+  --tv-menu-border: #303030;
+  --tv-menu-hover: #23262a;
+}
+
+// =================== 暗色模式按钮样式覆盖 ===================
+html.dark {
+
+  // el-button 默认
+  .el-button,
+  .el-button--default,
+  .el-button.is-plain {
+    background: #222 !important;
+    color: #d0d0d0 !important;
+    border-color: #434343 !important;
+  }
+
+  .el-button:hover,
+  .el-button:focus,
+  .el-button--default:hover,
+  .el-button--default:focus,
+  .el-button.is-plain:hover,
+  .el-button.is-plain:focus {
+    background: #2c2c2c !important;
+    color: #18b564 !important;
+    border-color: #20b36b !important;
+  }
+
+  // primary 按钮
+  .el-button--primary {
+    background: #113b29 !important;
+    border-color: #18b564 !important;
+    color: #fff !important;
+  }
+
+  .el-button--primary:hover,
+  .el-button--primary:focus {
+    background: #18b564 !important;
+    border-color: #18b564 !important;
+    color: #fff !important;
+  }
+
+  // success/info/warning/danger 适配深色
+  .el-button--success,
+  .el-button--info,
+  .el-button--warning,
+  .el-button--danger {
+    background: #222 !important;
+    color: #d0d0d0 !important;
+    border-color: #434343 !important;
+  }
+
+  .el-button--success:hover,
+  .el-button--success:focus {
+    background: #129251 !important;
+    color: #fff !important;
+    border-color: #18b564 !important;
+  }
+
+  .el-button--danger:hover,
+  .el-button--danger:focus {
+    background: #c03639 !important;
+    color: #fff !important;
+    border-color: #ee4d3d !important;
+  }
+
+  .el-button--warning:hover,
+  .el-button--warning:focus {
+    background: #b8861e !important;
+    color: #fff !important;
+    border-color: #faad14 !important;
+  }
+
+  .el-button--info:hover,
+  .el-button--info:focus {
+    background: #14404b !important;
+    color: #fff !important;
+    border-color: #1890ff !important;
+  }
+
+  // el-table 表头适配
+  .el-table th {
+    background: #18191c !important;
+    color: #bfcbd9 !important;
+  }
+}
