@@ -26,11 +26,11 @@
     <!-- 列表区 -->
     <el-card shadow="never">
       <div class="toolbar mb10">
-        <div class="toolbar-left">
+        <!-- <div class="toolbar-left">
           <div class="title">
             直播间概览
           </div>
-        </div>
+        </div> -->
 
         <!-- <div class="toolbar-right">
           <el-select v-model="sortBy" style="width: 220px" placeholder="排序方式">
